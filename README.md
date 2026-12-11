@@ -19,7 +19,8 @@
 | 📋 | Требования BS-1..BS-12 и снимок контракта сервиса | [specs/](specs/) |
 | 🧭 | Спека фичи -> тест-дизайн -> трассировка -> тесты (SDD) | [specs/features/catalog-filters](specs/features/catalog-filters/) |
 | 🤖 | Правила для любого агента в одном месте | [AGENTS.md](AGENTS.md), [tests/AGENTS.md](tests/AGENTS.md) |
-| 🧩 | 4 скилла: тест-дизайн, новый тест, разбор падения, ревью | [.agents/skills/](.agents/skills/) |
+| 🧩 | 5 скиллов: тест-дизайн, новый тест, разбор падения, ревью, запись решения | [.agents/skills/](.agents/skills/) |
+| 🧱 | Решения (ADR) с полем "чем проверяется" и память длинной задачи | [docs/adr/](docs/adr/), [progress.md](specs/features/catalog-filters/progress.md) |
 | 🛡️ | Линтер тестов на 14 правил и хуки Claude Code | [tools/](tools/), [.claude/settings.json](.claude/settings.json) |
 | 📏 | Аудит текста для агента и эксперимент: какой текст помогает | [docs/text-audit.md](docs/text-audit.md), [bench/](bench/) |
 | 🔌 | Подключение агентов и моделей, включая DeepSeek и Ollama | [docs/connect/](docs/connect/), [docs/models/](docs/models/) |
@@ -36,7 +37,7 @@ make install      # зависимости, Chromium для Playwright, Allure 3
 make doctor       # окружение и доступность стенда
 make test         # тесты API и UI против живого сервиса
 make report       # отчет Allure 3 в браузере
-make check        # все проверки: скиллы, тест-дизайн, линтер, покрытие, тесты
+make check        # все проверки: скиллы, решения, тест-дизайн, линтер, покрытие, тесты
 ```
 
 Без `make`: `uv sync`, `uv run playwright install chromium`, `npm install`, `uv run pytest --alluredir=allure-results`, `npx allure generate allure-results`, `npx allure open`.
@@ -69,6 +70,7 @@ specs/requirements.md             правило BS-x: что должно бы�
 specs/features/<фича>/spec.md     история, критерии приемки, открытые вопросы
         test-design.md            кейсы по техникам: границы, классы, таблица решений
         traceability.md           кейс -> автотест или "без автотеста, почему"
+        progress.md               память длинной задачи: сделано, сейчас, решили, дальше
 tests/.../test_*.py               @pytest.mark.req("BS-x")
 make trace                        какие правила покрыты тестами, какие нет
 ```
@@ -83,7 +85,8 @@ make trace                        какие правила покрыты те�
 |---|---|---|
 | Правила | `AGENTS.md`, `tests/AGENTS.md`, `tests/ui/AGENTS.md` | просьба: модель может не выполнить |
 | Скиллы | `.agents/skills/` | готовая процедура, подгружается по описанию |
-| Проверки | линтер, `make design`, `make trace`, `make check`, CI | детерминированно, если запущены |
+| Решения | `docs/adr/` | почему сделано так; формат и ссылки на проверки - `make adr` |
+| Проверки | линтер, `make design`, `make trace`, `make adr`, `make check`, CI | детерминированно, если запущены |
 | Хуки | `.claude/settings.json` | код, который запускает сама обвязка агента |
 
 Скиллы:
@@ -94,6 +97,7 @@ make trace                        какие правила покрыты те�
 | [create-test](.agents/skills/create-test/) | "напиши тест на BS-x" - API или UI в стиле проекта |
 | [triage-failure](.agents/skills/triage-failure/) | "почему упало" - вердикт по каждому падению и черновик бага |
 | [review-test](.agents/skills/review-test/) | "проверь тест" - тест это или код, который зеленеет |
+| [write-adr](.agents/skills/write-adr/) | "запиши решение" - ADR по шаблону, при конфликте с действующим ждет человека |
 
 Правила и скиллы лежат в одном месте для всех агентов: Claude Code, Codex, Cursor, Antigravity, Copilot, OpenCode, Qwen Code. `CLAUDE.md` - одна строка `@AGENTS.md`, `.claude/skills` - симлинк на `.agents/skills`. Что какой агент читает - [docs/compatibility.md](docs/compatibility.md), как подключить каждый - [docs/connect/](docs/connect/). Уровни правил (личные, проектные, вложенные) - [docs/levels.md](docs/levels.md), карта всех слоев - [docs/map.md](docs/map.md).
 
@@ -144,7 +148,7 @@ npx allure agent --help      # режим для анализа прогона A
 ```
 AGENTS.md                  правила для любого AI-агента: команды, границы, когда задача готова
 CLAUDE.md                  одна строка @AGENTS.md - адаптер для Claude Code
-.agents/skills/            скиллы: test-design, create-test, triage-failure, review-test
+.agents/skills/            скиллы: test-design, create-test, triage-failure, review-test, write-adr
 .claude/
   skills -> ../.agents/skills   симлинк: Claude Code читает скиллы только отсюда
   settings.json            хуки: запрет commit/push агентом, линтер после записи теста
@@ -164,11 +168,13 @@ tools/
   trace.py                 покрытие требований тестами
   check_skills.py          у каждого скилла есть триггеры и "НЕ используй для"
   check_contract.py        изменился ли API сервиса с момента снимка
+  check_adr.py             решения docs/adr: формат, "чем проверяется", индекс (make adr)
   audit_instructions.py    сколько текста видит агент
   session_reads.py         что агент реально читал
   hooks/                   скрипты хуков
 bench/                     эксперимент: помогает ли агенту текст
 docs/
+  adr/                     принятые решения (ADR), индекс в adr/README.md
   map.md  levels.md        карта слоев и уровни правил
   compatibility.md         что какой агент читает
   connect/  models/        подключение агентов и моделей

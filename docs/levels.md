@@ -5,7 +5,7 @@
 | Уровень | Где | Действует | Кто получает | Пример в шаблоне |
 |---|---|---|---|---|
 | Личный | `~/.claude/CLAUDE.md`, `~/.claude/skills/`, `~/.agents/skills/` | во всех твоих проектах | только ты | `examples/personal-skills/allure-ru` |
-| Проектный | `AGENTS.md`, `.agents/skills/`, `.claude/settings.json` | во всем репозитории | все, кто клонировал | корневой `AGENTS.md`, `specs/constitution.md`, 4 скилла, хуки |
+| Проектный | `AGENTS.md`, `.agents/skills/`, `.claude/settings.json` | во всем репозитории | все, кто клонировал | корневой `AGENTS.md`, `specs/constitution.md`, 5 скиллов, хуки |
 | Вложенный | `tests/AGENTS.md`, `tests/ui/AGENTS.md` | в одной папке | все, кто клонировал | правила тестов R1-R5, правила Playwright |
 | Задача | спека фичи, текст задачи, вызванный скилл | одна задача | агент в этой задаче | `specs/features/catalog-filters/spec.md` |
 | Сессия | то, что ты написал в чате | до конца сессии или `/clear` | один разговор | "сегодня пишем только негативные кейсы" |

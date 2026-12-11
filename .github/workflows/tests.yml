@@ -39,6 +39,7 @@ jobs:
       - name: Скиллы, тест-дизайн и линтер тестов
         run: |
           uv run python tools/check_skills.py
+          uv run python tools/check_adr.py
           for d in specs/features/*/; do uv run python .agents/skills/test-design/scripts/check_design.py "$d"; done
           uv run python tools/trace.py
           uv run python tools/lint_tests.py
