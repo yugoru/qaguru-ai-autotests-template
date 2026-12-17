@@ -1,4 +1,4 @@
-"""Хук PostToolUse для Edit|Write: после записи файла в tests/ прогоняет tools/lint_tests.py.
+﻿"""Хук PostToolUse для Edit|Write: после записи файла в tests/ прогоняет tools/lint_tests.py.
 
 Claude Code передает на stdin JSON с полем tool_input.file_path. Для PostToolUse код выхода 2
 не отменяет запись, а показывает агенту stderr - он видит нарушения и исправляет их

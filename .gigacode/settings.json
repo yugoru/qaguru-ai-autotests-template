@@ -1,0 +1,34 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^run_shell_command$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$QWEN_PROJECT_DIR/tools/hooks/guard_git.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$QWEN_PROJECT_DIR/tools/hooks/lint_on_write.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  },
+  "$version": 4,
+  "permissions": {
+    "allow": [
+      "Skill(write-adr)"
+    ]
+  }
+}

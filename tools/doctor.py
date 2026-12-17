@@ -47,8 +47,8 @@ try:
         line(resp.status == 200, f"стенд {BASE_URL} отвечает")
 except OSError as exc:
     line(False, f"стенд {BASE_URL}", f"недоступен: {exc}")
-skills = ROOT / ".claude" / "skills"
+skills = ROOT / ".gigacode" / "skills"
 line(skills.exists() and any(skills.glob("*/SKILL.md")),
-     f".claude/skills ({'симлинк' if skills.is_symlink() else 'копия'})", "sh tools/link-skills.sh")
+     f".gigacode/skills ({'симлинк' if skills.is_symlink() else 'копия'})", "sh tools/link-skills.sh")
 print("Итог:", "все готово" if not problems else f"проблем: {problems}")
 sys.exit(1 if problems else 0)

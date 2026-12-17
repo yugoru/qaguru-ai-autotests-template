@@ -33,6 +33,7 @@ RULES = {
     "T012": "assert с or: тест проходит при любом из вариантов и прячет падение",
     "T013": "id-литерал в вызове api: тест зависит от чужих данных, свои - через фикстуру books",
     "T014": "XPath в локаторе: локаторы - по id, роли или тексту (tests/ui/AGENTS.md)",
+    "T015": "сравнение всего ответа json() со словарем: проверяй отдельные поля из требования (ADR-0005)",
 }
 # Вызовы клиента, где первый аргумент - id корзины или товара
 ID_CALLS = {"get_book", "delete_book"}
@@ -123,6 +124,16 @@ def check_test(path: str, func: ast.FunctionDef, rules: set[str]) -> list[Violat
         if isinstance(node, ast.Assert) and isinstance(node.test, ast.BoolOp) \
                 and isinstance(node.test.op, ast.Or):
             add(node.lineno, "T012")
+        if isinstance(node, ast.Assert) and isinstance(node.test, ast.Compare):
+            comp = node.test
+            operands = [comp.left, *comp.comparators]
+            has_json = any(
+                isinstance(op, ast.Call) and dotted(op).endswith(".json")
+                for op in operands
+            )
+            has_dict = any(isinstance(op, ast.Dict) for op in operands)
+            if has_json and has_dict and any(isinstance(op, (ast.Eq, ast.NotEq)) for op in comp.ops):
+                add(node.lineno, "T015")
         if isinstance(node, ast.Call):
             name = dotted(node)
             if name.split(".")[0] in {"httpx", "requests"}:

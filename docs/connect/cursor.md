@@ -1,4 +1,4 @@
-# Cursor (Grok Build)
+﻿# Cursor (Grok Build)
 
 Cursor переименован в Grok Build: ссылки `cursor.com/docs` ведут на `docs.grok.com/build`. Пути в проекте прежние: `.cursor/...` [1].
 

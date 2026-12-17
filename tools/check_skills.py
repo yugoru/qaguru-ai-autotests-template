@@ -60,9 +60,9 @@ def check(skill_dir: Path) -> list[str]:
 def main() -> int:
     dirs = sorted(p for p in (ROOT / ".agents" / "skills").iterdir() if p.is_dir())
     problems = [p for d in dirs for p in check(d)]
-    linked = ROOT / ".claude" / "skills"
+    linked = ROOT / ".gigacode" / "skills"
     if not (linked.exists() and {p.name for p in linked.iterdir() if p.is_dir()} >= {d.name for d in dirs}):
-        problems.append(".claude/skills не видит скиллы из .agents/skills: sh tools/link-skills.sh")
+        problems.append(".gigacode/skills не видит скиллы из .agents/skills: sh tools/link-skills.sh")
     for line in problems:
         print(f"- {line}")
     print(f"Скиллов: {len(dirs)}, проблем: {len(problems)}")

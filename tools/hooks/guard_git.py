@@ -1,4 +1,4 @@
-"""Хук PreToolUse для Bash: блокирует git commit и git push без явного разрешения человека.
+﻿"""Хук PreToolUse для Bash: блокирует git commit и git push без явного разрешения человека.
 
 Claude Code передает на stdin JSON с полем tool_input.command. Код выхода 2 блокирует вызов,
 текст из stderr видит агент (https://code.claude.com/docs/en/hooks).

@@ -1,4 +1,4 @@
-# tests/ui/AGENTS.md
+﻿# tests/ui/AGENTS.md
 
 Только для UI-тестов (Playwright). Общие правила - `tests/AGENTS.md`.
 

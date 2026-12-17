@@ -11,3 +11,7 @@ test-results/
 *.local.md
 .claude/settings.local.json
 .DS_Store
+
+.idea/
+.gigaide/
+.gigacode/tmp/

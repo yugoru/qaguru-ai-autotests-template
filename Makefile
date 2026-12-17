@@ -44,7 +44,7 @@ lint: ## Линтер тестов + самопроверка на tests/_bad_ex
 contract: ## Сравнить снимок specs/openapi.json с живым сервисом
 	$(PY) tools/check_contract.py
 
-skills: ## Проверить скиллы и симлинк .claude/skills
+skills: ## Проверить скиллы и симлинк .gigacode/skills
 	$(PY) tools/check_skills.py
 
 adr: ## Решения docs/adr: формат, поле "Чем проверяется", индекс
