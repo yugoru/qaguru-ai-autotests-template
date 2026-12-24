@@ -24,3 +24,4 @@ ADR (Architecture Decision Record) - короткая запись одного 
 | [0002](0002-known-bug-stays-red.md) | Тест на известный баг остается красным | Принято | `make test-bugs`; ожидание - вручную, на ревью |
 | [0003](0003-contract-snapshot.md) | Снимок контракта вместо доверия ответам сервиса | Принято | `make contract` |
 | [0004](0004-tools.md) | Инструменты: pytest, httpx, Playwright, Allure 3 | Принято | вручную, на ревью |
+| [0005](0005-api-response-by-fields.md) | Ответ API проверяем по полям из требования, а не сравнением всего JSON | Принято | T015 |

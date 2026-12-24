@@ -9,6 +9,11 @@
 | BS-8 | TD-CAT-03 | нет автотеста |
 | BS-8 | TD-CAT-04 | нет автотеста |
 | BS-9 | TD-CAT-05 | test_price_filter_bounds_inclusive |
+| BS-9 | TD-CAT-05 (min==max) | test_price_filter_equal_bounds |
+| BS-9 | TD-CAT-05 (min only) | test_price_filter_min_only |
+| BS-9 | TD-CAT-05 (max only) | test_price_filter_max_only |
+| BS-9 | Границы (шаг) | test_price_filter_step_outside_boundary |
+| BS-9 | Негатив (min > max) | test_price_filter_invalid_range |
 | BS-9, BS-10 | TD-CAT-06 | нет автотеста |
 | BS-10 | TD-CAT-07 | нет автотеста |
 | BS-11 | TD-CAT-08 | нет автотеста |

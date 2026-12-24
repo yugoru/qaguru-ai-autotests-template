@@ -1,4 +1,4 @@
-# Ollama, локальная модель
+﻿# Ollama, локальная модель
 
 Ollama с версии 0.14 понимает Anthropic Messages API, поэтому Claude Code работает с ней напрямую [1].
 

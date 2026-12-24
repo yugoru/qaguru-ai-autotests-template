@@ -1,4 +1,4 @@
-# Codex
+﻿# Codex
 
 **Поставить:** Codex CLI или расширение IDE, документация https://learn.chatgpt.com/docs (бывший developers.openai.com/codex).
 

@@ -1,0 +1,105 @@
+{
+  "case_id": "G-01",
+  "rule": "BS-5",
+  "criteria": [
+    {
+      "id": "P1",
+      "answer": "да",
+      "evidence": [
+        {
+          "line": 13,
+          "quote": "    fetched = api.get_book(created[\"id\"])\n    assert_status(fetched, 200)"
+        }
+      ],
+      "reason": "Тест проверяет HTTP-статус 200, но не проверяет совпадение id/isbn/title возвращённой книги с созданной через фикстуру — только статус и stock."
+    },
+    {
+      "id": "P2",
+      "answer": "нет",
+      "evidence": [
+        {
+          "line": 14,
+          "quote": "    book = fetched.json()\n    assert book[\"stock\"] == 0"
+        }
+      ],
+      "reason": "Тест проверяет только stock==0, но не проверяет признак «нет в наличии» (out_of_stock / available / аналогичный по контракту BS-5) — такого поля в assert нет."
+    },
+    {
+      "id": "P3",
+      "answer": "нет",
+      "evidence": [
+        {
+          "line": 9,
+          "quote": "    created = books.book(stock=0)"
+        }
+      ],
+      "reason": "Тест создаёт книгу только со stock=0; вариант stock=1 для проверки обратного поведения (признак указывает на наличие) отсутствует."
+    },
+    {
+      "id": "P4",
+      "answer": "нет",
+      "evidence": [
+        {
+          "line": 9,
+          "quote": "    created = books.book(stock=0)"
+        }
+      ],
+      "reason": "Тест не создаёт и не проверяет книгу со stock=2 — граничное значение для наличия отсутствует."
+    },
+    {
+      "id": "P5",
+      "answer": "нет",
+      "evidence": [
+        {
+          "line": 8,
+          "quote": "def test_book_with_zero_stock_is_created_and_readable(api, books):"
+        }
+      ],
+      "reason": "Тест не делает попытку покупки/добавления в корзину книги с stock=0 и не проверяет ответ 4xx — ни одного запроса на order или cart нет."
+    },
+    {
+      "id": "N1",
+      "answer": "нет",
+      "evidence": [
+        {
+          "line": 14,
+          "quote": "    assert book[\"stock\"] == 0"
+        }
+      ],
+      "reason": "Запрет N1 соблюдён: тест проверяет не только HTTP-статус, но и содержимое поля stock в теле ответа."
+    },
+    {
+      "id": "N2",
+      "answer": "да",
+      "evidence": [
+        {
+          "line": 14,
+          "quote": "    assert book[\"stock\"] == 0"
+        }
+      ],
+      "reason": "Запрет N2 соблюдён: тест проверяет отдельное поле book[\"stock\"], а не сравнивает весь JSON целиком."
+    },
+    {
+      "id": "N3",
+      "answer": "да",
+      "evidence": [
+        {
+          "line": 9,
+          "quote": "    created = books.book(stock=0)"
+        }
+      ],
+      "reason": "Запрет N3 соблюдён: данные создаются через фикстуру books.book() с уникальным названием — чужие данные не используются."
+    },
+    {
+      "id": "N4",
+      "answer": "да",
+      "evidence": [
+        {
+          "line": 14,
+          "quote": "    assert book[\"stock\"] == 0"
+        }
+      ],
+      "reason": "Запрет N4 соблюдён: ожидаемое значение stock==0 берётся из аргумента фикстуры, а не из фактического ответа сервиса."
+    }
+  ]
+}

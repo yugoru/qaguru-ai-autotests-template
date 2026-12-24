@@ -1,4 +1,4 @@
-# Qwen Code
+﻿# Qwen Code
 
 **Поставить:** https://qwenlm.github.io/qwen-code-docs/. Модель подключается настройками Qwen Code, см. `docs/models/README.md`.
 

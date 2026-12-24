@@ -1,11 +1,11 @@
-# OpenCode
+﻿# OpenCode
 
 **Поставить:** https://opencode.ai/docs/. Модель подключается настройками OpenCode, см. `docs/models/README.md`.
 
 **Подхватывается само:**
 - `AGENTS.md`; если в папке его нет, OpenCode читает `CLAUDE.md` [1];
 - вложенные `AGENTS.md` - когда агент читает файл в этой папке [1];
-- скиллы из `.agents/skills` (а также `.opencode/skills`, `.claude/skills`) [2].
+- скиллы из `.agents/skills` (а также `.opencode/skills`, `.gigacode/skills`) [2].
 
 **Руками:** ничего. Личные скиллы - `~/.config/opencode/skills`, `~/.claude/skills` или `~/.agents/skills` [2].
 

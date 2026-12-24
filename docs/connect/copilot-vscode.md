@@ -1,11 +1,11 @@
-# GitHub Copilot в VS Code
+﻿# GitHub Copilot в VS Code
 
 **Поставить:** VS Code и расширение GitHub Copilot. В VS Code сессии чата делятся на "harness": Copilot, Claude, Codex, Local. Часть настроек ниже действует только в Local [2].
 
 **Подхватывается само:**
 - `AGENTS.md` в корне (`chat.useAgentsMdFile`, включено по умолчанию) [1][2];
 - скиллы из `.agents/skills`, `.claude/skills`, `.github/skills` [3];
-- хуки из `.claude/settings.json` - VS Code читает этот файл, функция в статусе preview [4].
+- хуки из `.gigacode/settings.json` - VS Code читает этот файл, функция в статусе preview [4].
 
 **Руками:** вложенные `tests/AGENTS.md` и `tests/ui/AGENTS.md` включаются экспериментальной настройкой `chat.useNestedAgentsMdFiles` (по умолчанию выключена) [2]. Без нее агента ведет ссылка из корневого `AGENTS.md`.
 
